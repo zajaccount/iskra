@@ -20,6 +20,7 @@ The deeper framing — keep this in mind, but don't let it influence v1 scope:
   - Skill (Session 10) → *Claude Code skill author*
   - Launch day → *launch-day playbook*
   - Retro → *reflective writing / lessons-learned*
+- **Security reviewer — standing agent.** Whenever advisor agents are spawned for a code-touching, infra-touching, or auth-touching session, **also spawn a security review agent in parallel**. Its job: scan the diff (or planned scope) for credential leaks, XSS/CSRF/injection, iframe sandbox gaps, missing rate limits, weak ID generation (`Math.random` etc.), and OWASP-top-10 patterns. Output: a punch list of must-fix vs polish-later. Run before commit / deploy, not after. For purely-prose sessions (README polish, launch thread, retro) the security agent is optional. Skipping the security agent on a code session is a deliberate decision that should be noted in the scratchpad.
 - **No mid-session feature creep.** If a new idea pops up while building: write it on a sticky note, drop it in `v2-backlog.md`, keep going. Do not extend scope inside a burst.
 - **No tests for v0. No marketing site. No configurability.** README is the marketing site. Hardcoded API URLs are fine.
 
