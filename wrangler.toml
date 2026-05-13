@@ -1,0 +1,23 @@
+name = "iskra"
+main = "src/index.ts"
+compatibility_date = "2026-05-13"
+
+account_id = "b769b0fb5c77ebd5a9ad8e5adb6e35ad"
+
+# Custom domain — uncomment once ikohi.me zone is active on Cloudflare
+# routes = [
+#   { pattern = "ikohi.me/*", zone_name = "ikohi.me" }
+# ]
+
+# R2 binding commented out until R2 is enabled on the account dashboard.
+# Re-enable here, then `wrangler r2 bucket create iskra-shares`, then `wrangler deploy`.
+# [[r2_buckets]]
+# binding = "SHARES"
+# bucket_name = "iskra-shares"
+
+[[kv_namespaces]]
+binding = "META"
+id = "c898a79b202b495e830838567ebddd67"
+
+[observability]
+enabled = true
